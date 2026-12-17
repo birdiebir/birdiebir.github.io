@@ -65,6 +65,8 @@ ol.doc li::before{content:counter(d);position:absolute;left:0;top:1px;width:22px
 .toast.show{opacity:1}
 .toast{pointer-events:none}
 .sub .link{white-space:nowrap}
+.ct-link{margin-left:auto;font-size:13px;font-weight:400;white-space:nowrap}
+.ct .t-ok{margin-left:0}
 /* 在真的手機上開：拿掉外框、滿版，說明視窗固定在螢幕底部（電腦上不受影響） */
 @media (max-width:450px){
   body{background:#f1f1f7}
@@ -121,7 +123,7 @@ body.full .scr{position:static}
 
   <div class="sheet" id="sh-tax">
     <div class="grab"></div>
-    <div class="sh-t"><span>所得證明申請步驟</span><i data-close>✕</i></div>
+    <div class="sh-t"><span>所得清單或收執聯申請步驟</span><i data-close>✕</i></div>
     <div style="font-size:14px;color:#444;margin:10px 0 2px">最近一年度，兩種擇一，<b>每一頁都要</b>：</div>
     <ol class="doc">
       <li><b>所得資料清單</b><br><span class="sub">財政部稅務入口網用自然人憑證或健保卡線上申請「綜合所得稅各類所得資料清單」，或本人帶身分證到國稅局臨櫃</span></li>
@@ -185,11 +187,11 @@ body.full .scr{position:static}
 
 <script>
 const CARDS = [
-  {id:'pay', title:'薪轉明細＋存摺封面', tag:'must', sub:'最近 <b>3 個月</b>交易明細＋存摺<b>封面</b>，要看得到每筆餘額；入帳沒有「<b>薪資</b>」「<b>薪轉</b>」「<b>薪津</b>」字樣的，請附最近 <b>6 個月</b>；<b class="warn">不要用 App 截圖</b>（看不到餘額） <span class="link" data-sheet="pay">▸ 申請步驟</span>'},
-  {id:'nhi', title:'完整健保投保紀錄', tag:'cond', sub:'從<b>出生至今</b>的健保投保紀錄。符合任一項要附：<br>・現職未滿 6 個月（西醫師、牙醫師為 3 個月）<br>・沒有薪轉明細 <span class="link" data-sheet="nhi">▸ 申請步驟</span>'},
-  {id:'tax', title:'所得證明（所得清單或收執聯）', tag:'cond', sub:'最近一年度，兩種擇一：<br>・<b class="warn">自行開業的醫師、藥師：一定要附</b><br>・受僱醫師在<b>多家院所</b>執業，或有執行業務所得：<span style="white-space:nowrap">建議附</span> <span class="link" data-sheet="tax">▸ 申請步驟</span>'},
-  {id:'sec', title:'集保證券、基金資料', tag:'must', sub:'集保 App 匯出證券<b>存摺封面＋庫存明細</b>（基金也一起），最近 <b>7 天內</b>匯出 <span class="link" data-sheet="sec">▸ 申請步驟</span>'},
-  {id:'oth', title:'其他財力證明', tag:'opt', sub:'經本行認定之證明 <span class="link" data-sheet="other">▸ 申請步驟</span>'}
+  {id:'pay', title:'薪轉明細＋存摺封面', tag:'must', sub:'最近 <b>3 個月</b>交易明細＋存摺<b>封面</b>，要看得到每筆餘額；入帳沒有「<b>薪資</b>」「<b>薪轉</b>」「<b>薪津</b>」字樣的，請附最近 <b>6 個月</b>；<b class="warn">不要用 App 截圖</b>（看不到餘額）', sheet:'pay'},
+  {id:'nhi', title:'完整健保投保紀錄', tag:'cond', sub:'從<b>出生至今</b>的健保投保紀錄。符合任一項要附：<br>・現職未滿 6 個月（西醫師、牙醫師為 3 個月）<br>・沒有薪轉明細', sheet:'nhi'},
+  {id:'tax', title:'所得清單或收執聯', tag:'cond', sub:'最近一年度，兩種擇一：<br>・<b class="warn">自行開業的醫師、藥師：一定要附</b><br>・受僱醫師在<b>多家院所</b>執業，或有執行業務所得：<span style="white-space:nowrap">建議附</span>', sheet:'tax'},
+  {id:'sec', title:'集保證券、基金資料', tag:'must', sub:'集保 App 匯出證券<b>存摺封面＋庫存明細</b>（含基金），最近 <b>7 天內</b>匯出', sheet:'sec'},
+  {id:'oth', title:'其他財力證明', tag:'opt', sub:'經本行認定之證明', sheet:'other'}
 ];
 const state = {}; CARDS.forEach(c => state[c.id] = []);
 const $ = s => document.querySelector(s);
@@ -205,7 +207,8 @@ function render(){
     el.id = 'card-' + c.id;
     const tag = c.tag==='must' ? '<span class="tag t-must">建議</span>' : c.tag==='opt' ? '<span class="tag t-opt">選填</span>' : c.tag==='cond' ? '<span class="tag t-cond">符合才附</span>' : '';
     const ok = files.length ? `<span class="tag t-ok">✓ 已上傳 ${files.length} 份</span>` : '';
-    el.innerHTML = `<div class="ct"><span class="no">${i+1}</span>${c.title}${tag}${ok}</div>
+    const steps = `<span class="link ct-link" data-sheet="${c.sheet}">▸ 申請步驟</span>`;
+    el.innerHTML = `<div class="ct"><span class="no">${i+1}</span>${c.title}${tag}${ok}${steps}</div>
       <div class="sub">${c.sub}</div>
       <div class="files"></div>
       <div class="up">＋ ${files.length ? '再加一份' : '上傳'}（照片或 PDF）</div>
