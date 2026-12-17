@@ -137,9 +137,9 @@ body.full .scr{position:static}
     <div class="grab"></div>
     <div class="sh-t"><span>其他財力證明可以附哪些</span><i data-close>✕</i></div>
     <ul style="font-size:14.5px;line-height:1.8;padding-left:20px;margin:12px 0 0">
-      <li>非薪轉帳戶活存明細＋存摺封面（近 6 個月）</li>
+      <li>非薪轉帳戶活存明細和存摺封面（近 6 個月）</li>
       <li>定存單（存滿 3 個月、未設質）</li>
-      <li>其他院所的薪資入帳明細＋存摺封面（近 1 年）</li>
+      <li>其他院所的薪資入帳明細和存摺封面（近 1 年）</li>
       <li>保單：本人要保、未質借的終身壽險或儲蓄險，附解約金資料</li>
       <li>其他經本行認定的收入或財力證明</li>
     </ul>
@@ -187,10 +187,10 @@ body.full .scr{position:static}
 
 <script>
 const CARDS = [
-  {id:'pay', title:'薪轉明細＋存摺封面', tag:'must', sub:'最近 <b>3 個月</b>交易明細＋存摺<b>封面</b>，要看得到每筆餘額；入帳沒有「<b>薪資</b>」「<b>薪轉</b>」「<b>薪津</b>」字樣的，請附最近 <b>6 個月</b>；<b class="warn">不要用 App 截圖</b>（看不到餘額）', sheet:'pay'},
+  {id:'pay', title:'薪轉明細和存摺封面', tag:'must', sub:'最近 <b>3 個月</b>交易明細和存摺<b>封面</b>，要看得到每筆餘額；入帳沒有「<b>薪資</b>」「<b>薪轉</b>」「<b>薪津</b>」字樣的，請附最近 <b>6 個月</b>；<b class="warn">不要用 App 截圖</b>（看不到餘額）', sheet:'pay'},
   {id:'nhi', title:'完整健保投保紀錄', tag:'cond', sub:'從<b>出生至今</b>的健保投保紀錄。符合任一項要附：<br>・現職未滿 6 個月（西醫師、牙醫師為 3 個月）<br>・沒有薪轉明細', sheet:'nhi'},
   {id:'tax', title:'所得清單或收執聯', tag:'cond', sub:'最近一年度，兩種擇一：<br>・<b class="warn">自行開業的醫師、藥師：一定要附</b><br>・受僱醫師在<b>多家院所</b>執業，或有執行業務所得：<span style="white-space:nowrap">建議附</span>', sheet:'tax'},
-  {id:'sec', title:'集保證券、基金資料', tag:'must', sub:'集保 App 匯出證券<b>存摺封面＋庫存明細</b>（含基金），最近 <b>7 天內</b>匯出', sheet:'sec'},
+  {id:'sec', title:'集保證券、基金資料', tag:'must', sub:'集保 App 匯出證券<b>存摺封面和庫存明細</b>（含基金），最近 <b>7 天內</b>匯出', sheet:'sec'},
   {id:'oth', title:'其他財力證明', tag:'opt', sub:'經本行認定之證明', sheet:'other'}
 ];
 const state = {}; CARDS.forEach(c => state[c.id] = []);
