@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白袍輕鬆貸｜財力證明上傳頁 互動示意（方案 B v24 定版）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9e6f2;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;color:#222}
+.wrap{display:flex;gap:32px;justify-content:center;align-items:flex-start;padding:28px 20px 60px;flex-wrap:wrap}
+.phone{width:400px;height:820px;background:#f1f1f7;border-radius:36px;border:10px solid #1d1b26;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(40,20,90,.25);flex:none}
+.scr{position:absolute;inset:0;overflow-y:auto;padding-bottom:30px}
+.scr::-webkit-scrollbar{width:0}
+.hdr{background:#fff;position:sticky;top:0;z-index:3}
+.hdr img{width:100%;height:auto;display:block}
+.title{font-size:22px;font-weight:700;text-align:center;margin:18px 0 10px}
+.intro{padding:0 16px;font-size:14px;line-height:1.6;color:#333}
+.link{color:#825dc7;cursor:pointer}
+.fmt{margin:8px 16px 0;background:#f6f2ff;border-radius:10px;padding:8px 12px;font-size:13px;color:#4a3a78;line-height:1.55}
+.prog-t{margin:14px 16px 0;font-size:13px;color:#5a3aa8;font-weight:700}
+.prog{margin:6px 16px 0;height:7px;border-radius:4px;background:#ddd6f3}
+.prog>div{height:7px;border-radius:4px;background:#825dc7;transition:width .3s}
+.card{background:#fff;border-radius:14px;margin:12px 14px 0;padding:14px 14px 12px;box-shadow:0 1px 3px rgba(60,40,120,.08)}
+.card.done{box-shadow:0 0 0 1.5px #2e9d4a inset}
+.ct{font-weight:700;font-size:15.5px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.no{width:20px;height:20px;border-radius:50%;background:#825dc7;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.tag{font-size:11px;padding:1px 8px;border-radius:9px;font-weight:700}
+.t-must{background:#efe8fd;color:#6a45bf}
+.t-opt{background:#ececf1;color:#666}
+.t-cond{background:#fff1e4;color:#c2560f}
+.t-ok{background:#e3f5e8;color:#2e9d4a;margin-left:auto}
+.sub{color:#666;font-size:13px;margin-top:4px;line-height:1.55}
+.warn{color:#d9601c}
+.sub b:not(.warn),.tip b:not(.warn){color:#222}
+.sub b:not(.warn):not([style]),.tip b:not(.warn):not([style]){white-space:nowrap}
+.up{margin-top:10px;height:40px;border:1.5px solid #825dc7;border-radius:12px;color:#825dc7;font-size:14.5px;display:flex;align-items:center;justify-content:center;background:#f8f7fc;cursor:pointer;user-select:none}
+.up:hover{background:#efe9fd}
+.files{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.file{display:flex;align-items:center;gap:10px;background:#faf9fd;border:1px solid #e6e1f5;border-radius:10px;padding:8px 10px;font-size:13px}
+.thumb{width:40px;height:40px;border-radius:6px;flex:none;object-fit:cover;background:#ddd}
+.pdf{width:40px;height:40px;border-radius:6px;flex:none;background:#e5484d;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.fn{flex:1;min-width:0}
+.fn b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.fn span{color:#888;font-size:12px}
+.x{flex:none;width:24px;height:24px;border-radius:50%;background:#ece8f6;color:#825dc7;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px}
+.pw{margin-top:6px;display:flex;gap:6px;align-items:center}
+.pw input{flex:1;height:30px;border:1px solid #d9601c;border-radius:8px;padding:0 8px;font-size:13px}
+.pw .ok{color:#2e9d4a;font-size:12px}
+.lock{color:#d9601c;font-size:12px}
+.btn-p{margin:22px 14px 0;height:50px;border-radius:25px;background:#cbbcef;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.btn-p.on{background:#825dc7;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.18)}
+.mask{position:absolute;inset:0;background:rgba(20,10,40,.55);display:none;z-index:9}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px 20px;z-index:10;transform:translateY(105%);transition:transform .25s}
+.sheet.show{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:#ccc;margin:0 auto 12px}
+.sh-t{display:flex;align-items:center;font-size:18px;font-weight:700}
+.sh-t span{flex:1;text-align:center}
+.sh-t i{font-style:normal;color:#888;cursor:pointer;font-size:20px}
+ol.doc{margin:8px 0 0;padding-left:0;list-style:none;counter-reset:d}
+ol.doc li{counter-increment:d;position:relative;padding-left:32px;margin:10px 0;font-size:14.5px;line-height:1.5}
+ol.doc li::before{content:counter(d);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#825dc7;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tip{background:#f6f2ff;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55;color:#4a3a78;margin-top:8px}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2540;color:#fff;font-size:13px;padding:8px 14px;border-radius:18px;opacity:0;transition:opacity .2s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1}
+.toast{pointer-events:none}
+.sub .link{white-space:nowrap}
+/* 在真的手機上開：拿掉外框、滿版，說明視窗固定在螢幕底部（電腦上不受影響） */
+@media (max-width:450px){
+  body{background:#f1f1f7}
+  .wrap{padding:0;display:block}
+  .phone{width:100%;height:auto;border:0;border-radius:0;box-shadow:none;overflow:visible}
+  .scr{position:static;overflow:visible}
+  .mask,.sheet,.toast{position:fixed}
+}
+/* 右側說明 */
+.notes{width:440px;max-width:100%;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 4px 16px rgba(40,20,90,.08);font-size:14px;line-height:1.7}
+.notes h1{font-size:19px;margin:0 0 4px}
+.notes .meta{color:#888;font-size:12.5px;margin-bottom:12px}
+.notes h2{font-size:15px;margin:18px 0 6px;color:#5a3aa8}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.notes table{border-collapse:collapse;width:100%;font-size:13px;margin-top:4px}
+.notes td,.notes th{border:1px solid #e4e0ef;padding:5px 7px;text-align:left;vertical-align:top}
+.notes th{background:#f6f2ff}
+.notes .q{background:#fff7ef;border-left:3px solid #ff7a2f;padding:8px 10px;border-radius:6px;margin-top:6px}
+.reset{margin-top:14px;font-size:13px;color:#825dc7;cursor:pointer;text-decoration:underline}
+body.shot{background:#fff}
+body.shot .notes{display:none}
+body.shot .wrap{padding:16px}
+body.full .phone{height:auto}
+body.full .scr{position:static}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="phone">
+  <div class="scr" id="scr">
+    <div class="hdr"><img src="data:image/png;base64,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" alt="Bankee"></div>
+    <div class="title">財力證明</div>
+    <div class="fmt" style="background:#fff4ea;color:#8a3d0c">自行開業的醫師、藥師，請直接看 <span class="link" id="goOwner" style="font-weight:700">第 3 項</span></div>
+    <div id="cards"></div>
+    <div class="btn-p" id="next">下一步</div>
+  </div>
+
+  <div class="mask" id="mask"></div>
+
+  <div class="sheet" id="sh-nhi">
+    <div class="grab"></div>
+    <div class="sh-t"><span>健保投保紀錄申請步驟</span><i data-close>✕</i></div>
+    <div style="font-size:14px;color:#444;margin:10px 0 2px">用「全民健保行動快易通」App 就能申請：</div>
+    <ol class="doc">
+      <li><b>打開 App，進入「健保櫃台」並登入</b></li>
+      <li><b>點「投保紀錄查詢」</b></li>
+      <li><b class="warn">把「開始日期」清空，清空後不要按「查詢」</b><br><span class="sub warn">不清空只會查到近兩年</span></li>
+      <li><b>「產生檔案」選「Email」</b><br><span class="sub">上傳信箱收到的 <b>PDF</b>，並輸入開啟密碼</span></li>
+    </ol>
+    <div class="btn-p on" style="margin:18px 0 0" data-close>我知道了，去上傳</div>
+  </div>
+
+  <div class="sheet" id="sh-tax">
+    <div class="grab"></div>
+    <div class="sh-t"><span>所得證明申請步驟</span><i data-close>✕</i></div>
+    <div style="font-size:14px;color:#444;margin:10px 0 2px">最近一年度，兩種擇一，<b>每一頁都要</b>：</div>
+    <ol class="doc">
+      <li><b>所得資料清單</b><br><span class="sub">財政部稅務入口網用自然人憑證或健保卡線上申請「綜合所得稅各類所得資料清單」，或本人帶身分證到國稅局臨櫃</span></li>
+      <li><b>綜所稅收執聯</b><br><span class="sub">自己上網報稅的，提供完整收執聯 PDF；只有紙本的，每一頁掃描或拍照；會計師或記帳士代報的，請向他們索取</span></li>
+    </ol>
+    <div class="tip"><b style="color:#d93025">申報書計算表、試算表、估算表不是收執聯，請不要用這幾種代替。</b></div>
+    <div class="btn-p on" style="margin:18px 0 0" data-close>我知道了，去上傳</div>
+  </div>
+
+  <div class="sheet" id="sh-other">
+    <div class="grab"></div>
+    <div class="sh-t"><span>其他財力證明可以附哪些</span><i data-close>✕</i></div>
+    <ul style="font-size:14.5px;line-height:1.8;padding-left:20px;margin:12px 0 0">
+      <li>非薪轉帳戶活存明細＋存摺封面（近 6 個月）</li>
+      <li>定存單（存滿 3 個月、未設質）</li>
+      <li>其他院所的薪資入帳明細＋存摺封面（近 1 年）</li>
+      <li>保單：本人要保、未質借的終身壽險或儲蓄險，附解約金資料</li>
+      <li>其他經本行認定的收入或財力證明</li>
+    </ul>
+    <div class="btn-p on" style="margin:18px 0 0" data-close>我知道了</div>
+  </div>
+
+  <div class="sheet" id="sh-types">
+    <div class="grab"></div>
+    <div class="sh-t"><span>財力類型說明</span><i data-close>✕</i></div>
+    <div class="tip" style="margin-top:12px">（沿用現行「財力類型說明」內容，這版不改）</div>
+    <div class="btn-p on" style="margin:18px 0 0" data-close>關閉</div>
+  </div>
+
+  <div class="sheet" id="sh-pay">
+    <div class="grab"></div>
+    <div class="sh-t"><span>薪轉明細申請步驟</span><i data-close>✕</i></div>
+    <div style="font-size:14px;color:#444;margin:10px 0 2px">兩種方式擇一：</div>
+    <ol class="doc">
+      <li><b>網路銀行或 App</b><br><span class="sub">登入薪水入帳銀行，申請「歷史交易明細」或「對帳單」<b>PDF</b>（包含最近 <b>3 個月</b>）；存摺封面可在 App 下載數位封面，或拍實體封面</span></li>
+      <li><b>實體存摺</b><br><span class="sub">先到 ATM 或臨櫃補登，再拍封面和最近 3 個月每一頁內頁，不要跳頁</span></li>
+    </ol>
+    <div class="tip">每筆都要看得到<b>餘額</b>；入帳沒寫「<b>薪資</b>」「<b>薪轉</b>」「<b>薪津</b>」的，請改附最近 <b>6 個月</b>。<br><b style="color:#d93025">App 截圖通常沒有餘額，請不要用截圖。</b></div>
+    <div class="btn-p on" style="margin:18px 0 0" data-close>我知道了，去上傳</div>
+  </div>
+
+  <div class="sheet" id="sh-sec">
+    <div class="grab"></div>
+    <div class="sh-t"><span>集保資料申請步驟</span><i data-close>✕</i></div>
+    <ol class="doc">
+      <li>打開集保 App，首頁點「查看證券庫存分布」</li>
+      <li>點右上角「證券存摺」</li>
+      <li>點其中一本，再點右上角「交易明細」</li>
+      <li>選「匯出明細」，點「完成」</li>
+      <li>等 3～5 分鐘，首頁右上角鈴鐺出現「明細匯出通知」後下載 <b>PDF</b></li>
+    </ol>
+    <div class="tip">有多本證券存摺請逐本匯出。要<b>最近 7 天內</b>匯出的 PDF，建議送件當天再匯出。</div>
+    <div class="btn-p on" style="margin:18px 0 0" data-close>我知道了，去上傳</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+
+</div>
+
+<script>
+const CARDS = [
+  {id:'pay', title:'薪轉明細＋存摺封面', tag:'must', sub:'最近 <b>3 個月</b>交易明細＋存摺<b>封面</b>，要看得到每筆餘額；入帳沒有「<b>薪資</b>」「<b>薪轉</b>」「<b>薪津</b>」字樣的，請附最近 <b>6 個月</b>；<b class="warn">不要用 App 截圖</b>（看不到餘額） <span class="link" data-sheet="pay">▸ 申請步驟</span>'},
+  {id:'nhi', title:'完整健保投保紀錄', tag:'cond', sub:'從<b>出生至今</b>的健保投保紀錄。符合任一項要附：<br>・現職未滿 6 個月<br>・沒有薪轉明細 <span class="link" data-sheet="nhi">▸ 申請步驟</span>'},
+  {id:'tax', title:'所得證明（所得清單或收執聯）', tag:'cond', sub:'最近一年度，兩種擇一：<br>・<b class="warn">自行開業的醫師、藥師：一定要附</b><br>・受僱醫師在<b>多家院所</b>執業，或有執行業務所得：<span style="white-space:nowrap">建議附</span> <span class="link" data-sheet="tax">▸ 申請步驟</span>'},
+  {id:'sec', title:'集保證券、基金資料', tag:'must', sub:'集保 App 匯出證券<b>存摺封面＋庫存明細</b>（基金也一起），最近 <b>7 天內</b>匯出 <span class="link" data-sheet="sec">▸ 申請步驟</span>'},
+  {id:'oth', title:'其他財力證明', tag:'opt', sub:'經本行認定之證明 <span class="link" data-sheet="other">▸ 申請步驟</span>'}
+];
+const state = {}; CARDS.forEach(c => state[c.id] = []);
+const $ = s => document.querySelector(s);
+
+function fmtSize(n){return n > 1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB';}
+
+function render(){
+  const box = $('#cards'); box.innerHTML = '';
+  CARDS.forEach((c, i) => {
+    const files = state[c.id];
+    const el = document.createElement('div');
+    el.className = 'card' + (files.length ? ' done' : '');
+    el.id = 'card-' + c.id;
+    const tag = c.tag==='must' ? '<span class="tag t-must">建議</span>' : c.tag==='opt' ? '<span class="tag t-opt">選填</span>' : c.tag==='cond' ? '<span class="tag t-cond">符合才附</span>' : '';
+    const ok = files.length ? `<span class="tag t-ok">✓ 已上傳 ${files.length} 份</span>` : '';
+    el.innerHTML = `<div class="ct"><span class="no">${i+1}</span>${c.title}${tag}${ok}</div>
+      <div class="sub">${c.sub}</div>
+      <div class="files"></div>
+      <div class="up">＋ ${files.length ? '再加一份' : '上傳'}（照片或 PDF）</div>
+      <input type="file" accept="image/*,application/pdf,.pdf" multiple hidden>`;
+    const list = el.querySelector('.files');
+    files.forEach((f, k) => {
+      const row = document.createElement('div');
+      const icon = f.isPdf ? '<div class="pdf">PDF</div>' : `<img class="thumb" src="${f.url}">`;
+      let pw = '';
+      if (f.enc) pw = f.pwOk ? '<div class="pw"><span class="ok">✓ 已填開啟密碼</span></div>'
+        : '<div class="lock">🔒 這份 PDF 有密碼，請輸入開啟密碼</div><div class="pw"><input type="password" placeholder="PDF 開啟密碼"><span class="link pwbtn">確定</span></div>';
+      row.innerHTML = `<div class="file">${icon}<div class="fn"><b>${f.name}</b><span>${f.isPdf?'PDF':'照片'}・${fmtSize(f.size)}</span>${pw}</div><div class="x" title="移除">✕</div></div>`;
+      row.querySelector('.x').onclick = () => { files.splice(k,1); render(); };
+      const btn = row.querySelector('.pwbtn');
+      if (btn) btn.onclick = () => { if (row.querySelector('input').value.trim()) { f.pwOk = true; render(); } else toast('請輸入密碼'); };
+      list.appendChild(row);
+    });
+    const inp = el.querySelector('input[type=file]');
+    el.querySelector('.up').onclick = () => inp.click();
+    inp.onchange = async () => {
+      for (const file of inp.files) {
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        let enc = false;
+        if (isPdf) { const t = await file.slice(0, Math.min(file.size, 4*1048576)).text().catch(()=> ''); enc = t.includes('/Encrypt'); if (!enc && file.size > 4*1048576) { const tail = await file.slice(-262144).text().catch(()=> ''); enc = tail.includes('/Encrypt'); } }
+        files.push({name:file.name, size:file.size, isPdf, enc, pwOk:false, url: isPdf ? '' : URL.createObjectURL(file)});
+      }
+      toast(`已加入 ${inp.files.length} 份`);
+      render();
+    };
+    box.appendChild(el);
+  });
+  bindSheets(box);
+  $('#next').classList.add('on');
+}
+
+function openSheet(id){ $('#mask').style.display='block'; $('#sh-'+id).classList.add('show'); }
+function closeSheets(){ $('#mask').style.display='none'; document.querySelectorAll('.sheet').forEach(s => s.classList.remove('show')); }
+function bindSheets(root){ root.querySelectorAll('[data-sheet]').forEach(a => a.onclick = () => openSheet(a.dataset.sheet)); }
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheets);
+$('#mask').onclick = closeSheets;
+bindSheets(document);
+let tt; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),1600); }
+$('#next').onclick = () => { if ($('#next').classList.contains('on')) toast('（示意）進到下一步'); else toast(''); };
+
+render();
+(function(){
+  const H = new URLSearchParams(location.hash.slice(1));
+  if (H.has('shot')) document.body.classList.add('shot');
+  if (H.has('full')) document.body.classList.add('full');
+  if (H.get('sheet')) { const s = document.getElementById('sh-' + H.get('sheet')); if (s) { s.style.transition = 'none'; openSheet(H.get('sheet')); } }
+})();
+$('#goOwner').onclick = () => { const c = $('#card-tax'); c.scrollIntoView({behavior:'smooth', block:'center'}); c.style.boxShadow = '0 0 0 2px #ff7a2f inset'; setTimeout(() => c.style.boxShadow = '', 1500); };
+</script>
+</body>
+</html>
